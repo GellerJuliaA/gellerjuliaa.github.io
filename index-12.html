@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Personal website for Julia Geller, Ph.D. student in Computer Science & Engineering at the University of Michigan." />
+  <title>Julia Geller | CSE Ph.D. @ UMich</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ================= Palette (edit these to retune the colors) ================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --text: #1c1c1c;
+      --body: #3f3f3f;
+      --strong: #111111;
+      --muted: #6b6b6b;
+      --line: rgba(0, 0, 0, 0.1);
+      --accent: #8b5e34;        /* brown */
+      --accent-strong: #5e3d22; /* deep brown */
+      --accent-soft: #efe2cf;   /* beige */
+      --accent-pale: #f8f1e7;   /* pale beige */
+      --venue: #6b6b6b;         /* venues */
+      --portrait-from: #b9cbe3;
+      --polaroid-bg: #ffffff;
+      --shadow-color: rgba(20, 40, 70, 0.16);
+      color-scheme: light;
+      --serif: "Merriweather", Georgia, "Times New Roman", serif;
+      --sans: "Lato", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ================= Base ================= */
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--serif);
+      font-size: 100%;
+      font-weight: 300;
+      font-synthesis: none;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      z-index: 10;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+    }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 0.22em; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { color: var(--text); line-height: 1.15; }
+    h1, h2 { font-family: var(--sans); }
+    img { max-width: 100%; }
+    em, i { font-style: normal; }
+
+    /* Placeholder text you still need to fill in */
+    .todo {
+      border: 1px dashed var(--accent);
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.88em;
+      padding: 0 0.3em;
+    }
+
+    /* ================= Header ================= */
+    .site-header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+    }
+    .navbar {
+      display: flex;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.5rem;
+      padding: 0.6rem 0;
+    }
+    .brand {
+      color: var(--text);
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .brand:hover { color: var(--text); text-decoration: none; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.5rem;
+    }
+    .menu-toggle svg { width: 1.35rem; height: 1.35rem; }
+    .nav-link {
+      border-radius: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+    }
+    .nav-link:hover { color: var(--text); text-decoration: none; }
+    .nav-link.active {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.35em;
+    }
+
+    /* ================= Layout ================= */
+    .site-main {
+      width: min(1040px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1rem 0 2.5rem;
+    }
+    .home-grid {
+      display: grid;
+      max-width: 860px;
+      margin: 0 auto;
+      gap: 1.5rem;
+    }
+    .content-stack { display: grid; gap: 1.5rem; }
+    .narrow-page { max-width: 880px; margin: 0 auto; }
+
+    /* ================= Profile card ================= */
+    .profile-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 2rem;
+      padding-top: 0.5rem;
+      text-align: left;
+    }
+    .profile-bio { margin-top: 0.9rem; font-size: 1.05rem; }
+    @media (max-width: 700px) {
+      .profile-card { grid-template-columns: 1fr; }
+      .profile-card .portrait-wrap { width: 160px; }
+    }
+    .profile-card .portrait-wrap { width: 230px; margin: 0; }
+    @media (max-width: 520px) {
+      .profile-card { gap: 1rem; }
+      .profile-card .portrait-wrap { width: 110px; }
+    }
+
+    .portrait-wrap {
+      display: grid;
+      width: min(100%, 200px);
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      margin: 0 auto 0.75rem;
+      overflow: hidden;
+      border: 3px solid #efe2cf;
+      border-radius: 0;
+    }
+    .portrait { width: 100%; height: 100%; object-fit: cover; }
+    .portrait-placeholder {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--portrait-from), var(--accent-strong));
+      color: #fffdfa;
+      font-family: "Lora", Georgia, serif;
+      font-size: clamp(3rem, 9vw, 4.5rem);
+      font-weight: 700;
+    }
+    .profile-copy h2 {
+      margin-bottom: 0.3rem;
+      font-family: var(--sans);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .profile-title, .profile-affiliation, .profile-meta, .social-links {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .profile-title {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 1.15rem;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .profile-affiliation { margin-bottom: 0.75rem; }
+    .profile-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 1.5rem; margin: 0; }
+    .profile-meta > *, .social-links > * {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .profile-meta svg, .social-links svg {
+      flex: 0 0 auto;
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--muted);
+    }
+    .social-links {
+      display: grid;
+      gap: 0.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.1rem;
+    }
+    .social-links a { width: fit-content; color: var(--accent-strong); }
+    .social-links .unlinked { color: var(--muted); font-weight: 600; }
+
+    /* ================= Sections ================= */
+    .eyebrow {
+      margin-bottom: 0.6rem;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .lead { margin-bottom: 0; color: var(--body); font-size: 1.15rem; line-height: 1.5; }
+    .lead strong { color: var(--strong); font-weight: 700; }
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: start;
+      padding-top: 0.5rem;
+    }
+    .intro-name {
+      margin: 0.4rem 0 1.4rem;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .intro-roles {
+      display: grid;
+      gap: 0.9rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+    .intro-roles strong { color: var(--strong); font-weight: 600; }
+    .intro-roles a { font-weight: 400; }
+    .intro-photo {
+      margin: 0;
+      padding: 10px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+    }
+    .intro-photo img {
+      display: block;
+      width: min(250px, 70vw);
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .research-focus-list strong { color: var(--strong); }
+    .research-focus-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.25rem 0 0;
+      padding-left: 1.5rem;
+      color: var(--body);
+      font-size: 1.1rem;
+    }
+    .section-heading { margin-bottom: 1rem; }
+
+    .news-list, .services-list {
+      display: grid;
+      gap: 0.85rem;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      margin: 0;
+      padding-left: 1.5rem;
+      color: var(--body);
+    }
+    .services-list strong { color: var(--strong); }
+    .research-focus-list li::marker,
+    .news-list li::marker,
+    .services-list li::marker,
+    .experience-list li::marker,
+    .education-list li::marker { color: var(--muted); }
+    .date-label { color: var(--text); font-weight: 700; }
+    .see-all-link { display: inline-flex; margin-top: 1.1rem; }
+
+    /* ================= Publications ================= */
+    .publication-list { display: grid; gap: 1.15rem; padding-left: 0.25rem; }
+    .publication-card {
+      font-family: var(--sans);
+      display: grid;
+      grid-template-columns: 4rem 1fr;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 1rem;
+    }
+    .publication-card h3 {
+      margin-bottom: 0.35rem;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+    .publication-year { color: var(--text); font-weight: 800; }
+    .publication-authors, .publication-venue {
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .publication-venue { color: var(--venue); }
+    .publication-venue a { color: inherit; }
+    .cv-pages { display: grid; gap: 1rem; }
+    .button-row .primary-button { background: #1a5fb4; color: #fff; }
+    .button-row .primary-button:hover { background: #0f4a8f; color: #fff; }
+    .cv-pages img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .pc-side { width: 230px; max-width: 100%; }
+    .pc-contact { display: grid; gap: 0.3rem; margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 0.95rem; text-align: center; }
+    .pc-socials { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0 0.4rem; font-size: 0.85rem; white-space: nowrap; }
+    .pc-socials a + a::before { content: "·"; color: var(--muted); margin-right: 0.4rem; font-weight: 400; }
+    .presentation-list { display: grid; gap: 1rem; margin: 0; padding-left: 1.25rem; color: var(--body); font-family: var(--sans); font-size: 1.02rem; line-height: 1.6; }
+    .publication-links { margin: 0 0 0.35rem; font-size: 1rem; }
+    .publication-links a, .pc-socials a, .site-footer .footer-links a { color: #1a5fb4; }
+    .publication-links a:hover, .pc-socials a:hover, .site-footer .footer-links a:hover { color: #0f4a8f; }
+    .author-self { color: var(--text); font-weight: 800; }
+
+    /* ================= About ================= */
+    .about-section { margin-top: 3rem; }
+    .narrow-page > .about-section:first-child { margin-top: 0; }
+    .about-section h2 {
+      margin-bottom: 1rem;
+      font-family: var(--sans);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .experience-list, .education-list {
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+      padding-left: 1.5rem;
+      color: var(--body);
+    }
+    .experience-list li, .education-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .experience-list li > div, .education-list li > div { display: grid; }
+    .experience-list strong, .education-list strong { color: var(--strong); }
+    .item-detail { color: var(--muted); font-size: 0.92rem; }
+    .experience-list time, .education-list time {
+      flex: 0 0 auto;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .hobbies-section > p { color: var(--body); }
+
+    .hobbies-gallery {
+      width: 100dvw;
+      margin-top: 1.5rem;
+      margin-left: calc(50% - 50dvw);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 0.5rem 0 1.5rem;
+      scroll-padding-inline: calc(50% - 110px);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .hobbies-gallery::-webkit-scrollbar { display: none; }
+    .hobbies-gallery-track {
+      display: flex;
+      width: max-content;
+      min-width: 100%;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 0 max(0.75rem, calc(50dvw - 110px));
+    }
+    .polaroid {
+      flex: 0 0 220px;
+      margin: 0;
+      background: var(--polaroid-bg);
+      box-shadow: 0 0.4rem 1rem var(--shadow-color);
+      padding: 0.7rem 0.7rem 1rem;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      transform: rotate(-1deg);
+    }
+    .polaroid:nth-child(even) { transform: rotate(1deg); }
+    .polaroid img { display: block; }
+    .polaroid img, .polaroid .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .photo-placeholder svg { width: 2.5rem; height: 2.5rem; opacity: 0.8; }
+    .polaroid:nth-child(3n+2) .photo-placeholder { background: var(--accent-pale); }
+    .polaroid figcaption {
+      padding-top: 0.65rem;
+      color: var(--text);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* ================= CV ================= */
+    .button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+    .primary-button {
+      display: inline-flex;
+      border-radius: 0;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.7rem 1rem;
+    }
+    .primary-button:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+    .pdf-preview {
+      display: block;
+      width: 100%;
+      min-height: 760px;
+      border: 1px solid var(--line);
+      background: var(--accent-pale);
+    }
+    .pdf-placeholder {
+      display: grid;
+      min-height: 320px;
+      place-items: center;
+      align-content: center;
+      gap: 0.3rem;
+      border: 1px dashed var(--line);
+      background: var(--accent-pale);
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem;
+    }
+    .pdf-placeholder p { margin: 0; }
+    .pdf-placeholder .big {
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    code {
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      padding: 0.1rem 0.4rem;
+    }
+
+    /* ================= Footer ================= */
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-content {
+      width: min(1040px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .footer-content p { margin: 0; }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--accent-strong);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .footer-links svg { width: 1rem; height: 1rem; color: var(--muted); }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 780px) {
+      .navbar { position: relative; justify-content: flex-end; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        min-width: 12rem;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0.15rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 0 0.5rem 1.5rem var(--shadow-color);
+        padding: 0.5rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { width: 100%; }
+      .site-main { padding-top: 1.5rem; }
+      .home-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .intro-photo { order: -1; justify-self: start; }
+      .publication-card { grid-template-columns: 1fr; gap: 0.25rem; }
+      .experience-list li, .education-list li { flex-direction: column; gap: 0.15rem; }
+    }
+    @media (max-width: 520px) {
+      .site-main, .navbar { width: min(100% - 1rem, 1120px); }
+      .nav-link { padding: 0.45rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"></button>
+      <div id="primary-navigation" class="nav-links">
+        <a class="nav-link" href="#home" data-view="home">Home</a>
+        <a class="nav-link" href="#publications" data-view="publications">Publications</a>
+        <a class="nav-link" href="#cv" data-view="cv">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main" id="app"></main>
+
+  <footer class="site-footer">
+    <div class="footer-content" id="footer"></div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       YOUR CONTENT — edit everything in SITE.
+       Formatting inside strings:
+         **bold**   *italic*   [link text](https://url)   [[placeholder]]
+       Anything in [[double brackets]] shows as a dashed “fill me in” chip.
+       ===================================================================== */
+    const SITE = {
+      name: "Julia Geller",
+      nameVariants: ["Julia Geller", "J. Geller", "Geller, J."],
+      title: "Computer Science PhD Student at University of Michigan",
+      affiliation: "University of Michigan",
+      location: "Ann Arbor, MI",
+      email: "jugeller@umich.edu",
+      photoUrl: "photo.jpg",
+      cvUrl: "Julia_Geller_CV.pdf",
+      cvPages: ["cv-page-1.svg", "cv-page-2.svg", "cv-page-3.svg"],
+      lastUpdated: "December 2026",
+
+      socials: [
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/julia-geller-/", icon: "linkedin" },
+        { label: "Google Scholar", href: "https://scholar.google.com/citations?user=KnMi1BoAAAAJ&hl=en&oi=ao", icon: "scholar" },
+        { label: "GitHub", href: "https://github.com/gellerjulia", icon: "github", footerOnly: true }
+      ],
+
+      roles: [
+        "**PhD Student** in Computer Science and Engineering at the [University of Michigan](https://umich.edu), advised by Prof. Maggie Makar"
+      ],
+
+      bio: "I’m a first-year PhD student in Computer Science and Engineering at the University of Michigan, advised by **Professor Maggie Makar** in the AI Lab. My interests are in **causal inference** and **machine learning** with **medical applications**. Before Michigan, I earned a B.S. in Data Science from Northeastern University. I then spent two years at Massachusetts General Hospital, where I worked on causal inference research for neurological diseases and used machine learning to optimize clinical trial operations. My research focuses on **adaptive experimental design** for **efficient causal estimation**.",
+
+      research: "My research focuses on adaptive experimental design for efficient causal estimation.",
+
+      researchFocus: [
+        {
+          icon: "filter",
+          title: "Preference data for RLHF",
+          description: "Curating preference data so that policies don’t rely on spurious features such as sycophancy."
+        },
+        {
+          icon: "dag",
+          title: "Causal inference for shortcut learning",
+          description: "Using causal inference to understand when policies optimize the reward instead of the intended goal and to generate better data that reduces their reliance on shortcuts."
+        }
+      ],
+
+      // Newest first. "date" is free text (e.g. "Sep 2026").
+      news: [
+        { date: "November 2026", text: "My first-author paper using causal inference to evaluate metformin’s efficacy in ALS was published in the *Journal of the Neurological Sciences*." },
+        { date: "September 2026", text: "Started my PhD in Computer Science and Engineering (CSE) at the University of Michigan, joining Professor Maggie Makar’s group in the AI Lab." },
+        { date: "December 2025", text: "Presented a poster on AI-powered document processing for clinical data at the International Symposium on ALS/MND in San Diego, CA." },
+        { date: "October 2025", text: "Presented two posters at the Northeast ALS Consortium annual meeting in Clearwater, FL: one on accounting for route of administration when using PRO-ACT as external controls in ALS trials and one on using AI and machine learning to extract laboratory reports." },
+        { date: "June 2025", text: "Presented a poster on evaluating ALS treatment efficacy with causal inference at the ENCALS annual meeting in Turin, Italy." },
+        { date: "February 2025", text: "Gave a talk on evaluating treatment efficacy with propensity score matching at the ALS/MND Natural History Consortium annual meeting in Boston, MA." },
+        { date: "May 2024", text: "Graduated magna cum laude from Northeastern University with a B.S. in Data Science." }
+      ],
+
+      // type: "manuscript" or "poster". selected: true shows it under Recent Publications on the home page.
+      publications: [
+        {
+          type: "manuscript",
+          year: "2026",
+          title: "Evaluating Metformin Efficacy in ALS Using Real-World Data: A Causal Inference Approach",
+          url: "https://www.jns-journal.com/article/S0022-510X(26)00527-7/pdf",
+          authors: ["Geller, J.", "Berger, A.", "Sherman, A.", "& Bind, M."],
+          venue: "Journal of the Neurological Sciences",
+          selected: true
+        },
+        {
+          type: "manuscript",
+          year: "2026",
+          title: "Survival Benefit and Treatment Patterns of Edaravone-Treated People With Amyotrophic Lateral Sclerosis in the ALS/MND Natural History Consortium",
+          url: "https://pubmed.ncbi.nlm.nih.gov/43100034/",
+          linkLabel: "PubMed",
+          authors: ["Sherman, A.", "Zhang, J.", "Liu, Y.", "Berger, A.", "Geller, J.", "et al."],
+          venue: "Muscle and Nerve"
+        },
+        {
+          type: "manuscript",
+          year: "2026",
+          title: "Assessing Representativeness of Always-Survivor Principal Strata: Identification, Efficiency Theory, and Sensitivity Analysis",
+          authors: ["Barnatchez, K.", "Butler, W.", "Geller, J.", "& Stuart, E."],
+          venue: "Biostatistics",
+          note: "under review",
+          selected: true
+        },
+        {
+          type: "manuscript",
+          year: "2026",
+          title: "Testing the Feasibility of Utilizing Infrared Thermography for Pain Assessment with ELGA Infants: A Pilot Study",
+          authors: ["Francis, K.", "Berger, A.", "Geller, J.", "et al."],
+          venue: "Advances in Neonatal Care",
+          note: "under revision"
+        },
+      ],
+
+      // Copied exactly from the CV.
+      presentations: [
+        "Butler, W., Geller, J., Barnatchez, K., & Sherman, A. (October, 2026). Accounting for Route of Administration When Using PRO-ACT as External Controls in ALS Trials. Poster presented at the Annual Northeast Amyotrophic Lateral Sclerosis Consortium, Clearwater, FL.",
+        "Geller, J., Berger, A., D’Agostino, D., Korin, A., Wynyard, I., & Sherman, A. (December, 2025). Enriching Clinical Data with AI-Powered Document Processing. Poster presented at the Annual International Symposium on ALS/MND, San Diego, CA.",
+        "Geller, J., Berger, A., D’Agostino, D., Korin, A., Wynyard, I., & Sherman, A. (October, 2025). Leveraging Artificial Intelligence and Machine Learning for Extraction of Laboratory Reports. Poster presented at the Annual Northeast Amyotrophic Lateral Sclerosis Consortium, Clearwater, FL.",
+        "Geller, J., Berger, A., Sherman, A., & Bind, M. (June, 2025). Evaluating ALS Treatment Efficacy Using Real-World Data: A Causal Inference Approach. Poster presented at the Annual Meeting of the European Network for the Cure of ALS (ENCALS) Conference, Turin, Italy.",
+        "Geller, J., Berger, A., Sherman, A., & Bind, M. (February, 2025). Evaluating Treatment Efficacy Using Real-World Data with Propensity Score Matching. Presentation given at the Annual Meeting of the ALS/MND Natural History Consortium Conference, Boston, MA."
+      ],
+
+      serviceTitle: "Service & Outreach",
+      service: [
+        "**Founder**, *High Tech Waltham*, a community tech-advocacy group in Waltham, MA that met monthly for two years"
+      ],
+
+      experience: [
+        {
+          position: "Researcher",
+          institution: "Massachusetts General Hospital, with Dr. Marie-Abele Bind",
+          detail: "Causal inference and AI-powered clinical data extraction for ALS research",
+          period: "[[years]]"
+        },
+        {
+          position: "[[Role]]",
+          institution: "Genentech Research and Early Development",
+          detail: "Built a biomedical dataset retrieval system",
+          period: "[[years]]"
+        },
+        {
+          position: "Undergraduate Researcher",
+          institution: "PROTECT Center, Northeastern University, with Dr. David Kaeli",
+          detail: "ML on maternal health data to find regions of the US and Puerto Rico at high risk of preterm birth",
+          period: "[[years]]"
+        },
+        {
+          position: "Intern",
+          institution: "Office of Waltham City Councilor Jonathan Paz",
+          detail: "Municipal broadband research and community town halls",
+          period: "Summer 2020"
+        }
+      ],
+
+      education: [
+        {
+          degree: "Ph.D., Computer Science & Engineering",
+          school: "University of Michigan",
+          detail: "Advised by Prof. Maggie Makar",
+          period: "2026–present"
+        },
+        {
+          degree: "B.S., Data Science",
+          school: "Northeastern University",
+          detail: "Honors College, magna cum laude",
+          period: "2024"
+        }
+      ],
+
+      awards: [
+        "1st place, RISE Entrepreneurship Competition, Platform Economy category (2021)",
+        "Invited to the Above & Beyond Computer Science Program, hosted by Meta",
+        "Magna cum laude, Northeastern University",
+        "Dean’s List, Northeastern University",
+        "Published in the Northeastern University Writing Journal"
+      ],
+
+      hobbiesText: "Outside of research, I’m part of an improv group, I’m into coffee, and I’ve done some Dutch translation.",
+      // Add "src": "./improv.jpg" to show a real photo.
+      hobbies: [
+        { caption: "Improv", src: "", alt: "" },
+        { caption: "Coffee", src: "", alt: "" },
+        { caption: "Dutch translation", src: "", alt: "" }
+      ]
+    };
+
+    /* ===================== Rendering (no need to edit below) ===================== */
+    const ICONS = {
+      pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+      scholar: '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+      linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+      github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+      menu: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+      close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+      filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',
+      dag: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9"/><path d="m6.4 8.3 4.3 7.4"/><path d="m17.6 8.3-4.3 7.4"/>'
+    };
+    const icon = (n) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function fmt(s) {
+      let h = esc(s);
+      h = h.replace(/\[\[(.+?)\]\]/g, '<span class="todo">$1</span>');
+      h = h.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      h = h.replace(/\*(.+?)\*/g, "<em>$1</em>");
+      h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+      return h;
+    }
+    const initials = SITE.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+    const selfNames = new Set(SITE.nameVariants.map((n) => n.toLowerCase().trim()));
+
+    function profileCard() {
+      const portrait = SITE.photoUrl
+        ? `<img class="portrait" src="${esc(SITE.photoUrl)}" alt="${esc(SITE.name)}" />`
+        : `<div class="portrait portrait-placeholder" aria-label="${esc(SITE.name)} initials">${initials}</div>`;
+      return `
+        <aside class="profile-card" aria-label="Profile summary">
+          <div class="pc-side">
+            <div class="portrait-wrap">${portrait}</div>
+            <div class="pc-contact">
+              <div class="pc-socials">${SITE.email ? `<a href="mailto:${esc(SITE.email)}" title="${esc(SITE.email)}">Email</a>` : ""}${SITE.socials.filter((s) => s.href && !s.footerOnly).map((s) => `<a href="${esc(s.href)}" target="_blank" rel="noreferrer">${esc(s.label)}</a>`).join("")}</div>
+            </div>
+          </div>
+          <div class="profile-copy">
+            <h2>${esc(SITE.name)}</h2>
+            <p class="profile-title">${esc(SITE.title)}</p>
+            <p class="lead profile-bio">${fmt(SITE.bio)}</p>
+          </div>
+        </aside>`;
+    }
+
+    function newsList(limit) {
+      const items = typeof limit === "number" ? SITE.news.slice(0, limit) : SITE.news;
+      return `<ul class="news-list">${items.map((n) =>
+        `<li><span class="date-label">${fmt(n.date)}:</span> ${fmt(n.text)}</li>`).join("")}</ul>`;
+    }
+
+    function publicationList(selectedOnly, limit, type) {
+      let pubs = SITE.publications;
+      if (type) pubs = pubs.filter((p) => p.type === type);
+      if (selectedOnly && pubs.some((p) => p.selected)) pubs = pubs.filter((p) => p.selected);
+      if (typeof limit === "number") pubs = pubs.slice(0, limit);
+      return `<div class="publication-list">${pubs.map((p) => {
+        const authors = p.authors.map((a) =>
+          selfNames.has(a.toLowerCase().trim()) ? `<span class="author-self">${fmt(a)}</span>` : fmt(a)).join(", ");
+        const venue = p.venueUrl
+          ? `<a href="${esc(p.venueUrl)}" target="_blank" rel="noreferrer">${fmt(p.venue)}</a>`
+          : fmt(p.venue);
+        return `
+          <article class="publication-card">
+            <div class="publication-year">${fmt(p.year)}</div>
+            <div>
+              <h3>${fmt(p.title)}</h3>
+              <p class="publication-authors">${authors}</p>
+              <p class="publication-venue">${venue}${p.note ? ` (${fmt(p.note)})` : ""}</p>
+              ${p.url ? `<p class="publication-links"><a href="${esc(p.url)}" target="_blank" rel="noreferrer">[${esc(p.linkLabel || "PDF")}]</a></p>` : ""}
+            </div>
+          </article>`;
+      }).join("")}</div>`;
+    }
+
+    const views = {
+      home: () => `
+        <div class="home-grid">
+          ${profileCard()}
+          <div class="content-stack">
+            <section>
+              <div class="section-heading"><p class="eyebrow">News</p></div>
+              ${newsList(2)}
+            </section>
+          </div>
+        </div>`,
+
+      cv: () => `
+        <section class="narrow-page">
+          <p class="eyebrow">Curriculum Vitae</p>
+          ${SITE.cvUrl ? `
+            <div class="button-row">
+              <a class="primary-button" href="${esc(SITE.cvUrl)}" target="_blank" rel="noreferrer">Download CV</a>
+            </div>
+            <div class="cv-pages">${(SITE.cvPages || []).map((src, n) => `<img src="${esc(src)}" alt="CV page ${n + 1}" />`).join("")}</div>` : `
+            <div class="button-row"><span class="primary-button" aria-disabled="true">Download CV</span></div>
+            <div class="pdf-placeholder">
+              <p class="big">Your CV goes here</p>
+              <p>Put <code>cv.pdf</code> next to <code>index.html</code> and set <code>cvUrl: "./cv.pdf"</code>.</p>
+            </div>`}
+        </section>`,
+
+      publications: () => `
+        <section class="narrow-page">
+          <section class="about-section" aria-labelledby="ms-h">
+            <h2 id="ms-h">Publications</h2>
+            ${publicationList(false, undefined, "manuscript")}
+          </section>
+          <section class="about-section" aria-labelledby="pp-h">
+            <h2 id="pp-h">Posters &amp; Presentations</h2>
+            <ul class="presentation-list">${SITE.presentations.map((c) => `<li>${esc(c).replace(/Geller, J\./g, '<span class="author-self">Geller, J.</span>')}</li>`).join("")}</ul>
+          </section>
+        </section>`
+    };
+
+    /* ---------- Shell + routing ---------- */
+    const app = document.getElementById("app");
+    const navLinks = document.getElementById("primary-navigation");
+    const toggle = document.querySelector(".menu-toggle");
+    document.getElementById("footer").innerHTML = `
+      <div class="footer-meta"><p>© ${new Date().getFullYear()} ${esc(SITE.name)}</p><p>Site last updated: ${esc(SITE.lastUpdated)}</p></div>
+      <nav class="footer-links" aria-label="Profiles">${SITE.email ? `<a href="mailto:${esc(SITE.email)}"><span>${esc(SITE.email)}</span></a>` : ""}${SITE.socials.filter((s) => s.href).map((s) =>
+        `<a href="${esc(s.href)}" target="_blank" rel="noreferrer"><span>${esc(s.label)}</span></a>`).join("")}</nav>`;
+
+    function setMenu(open) {
+      navLinks.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      toggle.innerHTML = icon(open ? "close" : "menu");
+    }
+    toggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+
+    function render() {
+      const name = location.hash.slice(1);
+      const view = Object.prototype.hasOwnProperty.call(views, name) ? name : "home";
+      app.innerHTML = views[view]();
+      navLinks.querySelectorAll(".nav-link").forEach((a) => {
+        const active = a.dataset.view === view;
+        a.classList.toggle("active", active);
+        if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      setMenu(false);
+      window.scrollTo(0, 0);
+
+      const gallery = app.querySelector(".hobbies-gallery");
+      if (gallery && gallery.scrollWidth > gallery.clientWidth) {
+        const photos = gallery.querySelectorAll(".polaroid");
+        const mid = photos[Math.floor((photos.length - 1) / 2)];
+        if (mid) gallery.scrollLeft = mid.offsetLeft + mid.offsetWidth / 2 - gallery.clientWidth / 2;
+      }
+    }
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>
